@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My vibecoded website</title>
+    <meta
+      name="description"
+      content="The number of websites written by Tom from Catasploit."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <style>
+      :root {
+        --ink: #000000;
+        --paper: #ffffff;
+        --muted: #6f6f6f;
+        --gutter: clamp(1.25rem, 3.2vw, 3rem);
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      body {
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      ::selection {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .shell {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(2rem, 5vw, 4rem);
+        width: 100%;
+        max-width: 1440px;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: var(--gutter);
+      }
+
+      .masthead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--ink);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .wordmark {
+        font-weight: 500;
+      }
+
+      .wordmark span {
+        display: inline-block;
+        margin-left: 0.35rem;
+        color: var(--muted);
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        white-space: nowrap;
+      }
+
+      .status-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        background: var(--ink);
+      }
+
+      .ledger {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .kicker {
+        margin: 0 0 clamp(1rem, 2.6vw, 1.75rem);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .figure {
+        padding: clamp(0.75rem, 2.2vw, 1.75rem) 0 clamp(1.25rem, 3.5vw, 2.75rem);
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .number {
+        display: block;
+        font-size: clamp(6rem, 21vw, 16.5rem);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: 'tnum' 1;
+        letter-spacing: -0.075em;
+        line-height: 0.78;
+      }
+
+      .caption {
+        max-width: 26ch;
+        margin: clamp(1rem, 2.4vw, 1.75rem) 0 0;
+        font-size: clamp(1.05rem, 1.85vw, 1.55rem);
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+
+      .name {
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .colophon {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--ink);
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.04em;
+      }
+
+      .cell {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 0;
+      }
+
+      .cell + .cell {
+        padding-left: 1rem;
+        border-left: 1px solid var(--ink);
+      }
+
+      .label {
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .value {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .fineprint {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      @media (min-width: 900px) {
+        .ledger {
+          display: grid;
+          grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+          grid-template-rows: auto auto;
+          column-gap: clamp(1.5rem, 3vw, 3rem);
+          align-content: center;
+          align-items: end;
+        }
+
+        .kicker {
+          grid-column: 1 / -1;
+        }
+
+        .figure {
+          grid-column: 1;
+        }
+
+        .caption {
+          grid-column: 2;
+          margin: 0 0 0.75rem;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .masthead {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.7rem;
+        }
+
+        .colophon {
+          grid-template-columns: 1fr;
+        }
+
+        .cell + .cell {
+          padding-top: 0.7rem;
+          padding-left: 0;
+          border-top: 1px solid var(--ink);
+          border-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <span class="wordmark">
+          My vibecoded website<span aria-hidden="true">&trade;</span>
+        </span>
+        <span class="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>static</span>
+        </span>
+      </header>
+
+      <section class="ledger" aria-labelledby="ledger-caption">
+        <p class="kicker">Catasploit / Public ledger / No. 001</p>
+
+        <div
+          class="figure"
+          role="img"
+          aria-label="1231 websites written by Tom from Catasploit"
+        >
+          <span class="number" aria-hidden="true">1,231</span>
+        </div>
+
+        <h1 id="ledger-caption" class="caption">
+          websites written by <span class="name">Tom from Catasploit</span>
+        </h1>
+      </section>
+
+      <footer class="colophon">
+        <div class="cell">
+          <span class="label">Page</span>
+          <span class="value">STATIC HTML</span>
+        </div>
+        <div class="cell">
+          <span class="label">Host</span>
+          <span class="value">GITHUB PAGES</span>
+        </div>
+        <div class="cell">
+          <span class="label">Year</span>
+          <span class="value">2026</span>
+        </div>
+      </footer>
+
+      <p class="fineprint">&copy; 2026 Catasploit &mdash; static site / no cookies / no analytics</p>
+    </main>
+  </body>
+</html>
